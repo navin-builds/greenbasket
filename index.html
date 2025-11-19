@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Wholesale - Vegetables and Fruits Wholesale & Retail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Animated Logo */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-leaf {
+            fill: #4CAF50;
+            animation: leafRotate 3s infinite;
+        }
+
+        @keyframes leafRotate {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(15deg); }
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 10px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2 {
+            color: #2e7d32;
+            margin-bottom: 2rem;
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Home Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: floatUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.2s; }
+        .feature-card:nth-child(2) { animation-delay: 0.4s; }
+        .feature-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes floatUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .feature-card:hover .feature-icon {
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .feature-card h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        /* Price Section */
+        .price-table {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .price-placeholder {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr {
+            transition: all 0.3s ease;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+            transform: scale(1.02);
+        }
+
+        /* Search Bar */
+        .search-container {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        #searchInput {
+            width: 100%;
+            max-width: 600px;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: 3px solid #66bb6a;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #searchInput:focus {
+            border-color: #2e7d32;
+            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Price Tabs */
+        .price-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            background: white;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .tab-btn:hover {
+            background: #e8f5e9;
+            transform: translateY(-3px);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
+            color: white;
+            border-color: #2e7d32;
+        }
+
+        /* Price Grid */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .price-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(46, 125, 50, 0.3);
+        }
+
+        .price-image {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        .price-card:hover .price-image {
+            animation: spin 0.5s ease-in-out;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .price-card h3 {
+            color: #2e7d32;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tamil-name {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            color: #999;
+            -webkit-text-fill-color: #999;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-size: 1.2rem;
+            grid-column: 1 / -1;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(46, 125, 50, 0.3);
+        }
+
+        .service-card h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .delivery-area {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .delivery-area h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        .area-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .area-tag {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            color: #2e7d32;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info, .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f5f5f5;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: #e8f5e9;
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: #2e7d32;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #66bb6a;
+            box-shadow: 0 0 10px rgba(102, 187, 106, 0.3);
+        }
+
+        button {
+            background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.4);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #2e7d32;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .features, .services-grid, .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-container">
+                <svg class="logo" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#FF6B6B"/>
+                    <ellipse cx="50" cy="55" rx="35" ry="40" fill="#4CAF50"/>
+                    <path class="logo-leaf" d="M50,10 Q60,20 50,30 Q40,20 50,10" fill="#2e7d32"/>
+                </svg>
+                <span class="logo-text">Fresh Wholesale</span>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#prices" onclick="showSection('prices')">Prices</a></li>
+                <li><a href="#services" onclick="showSection('services')">Services</a></li>
+                <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="active">
+            <div class="container">
+                <div class="hero">
+                    <h1 class="float-animation">🍎 Fresh Vegetables & Fruits Wholesale 🥬</h1>
+                    <p class="hero-subtitle">Your Trusted Partner for Fresh Produce in Kavaraipettai</p>
+                </div>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌿</div>
+                        <h3>Farm Fresh</h3>
+                        <p>Direct from farms to ensure maximum freshness and quality for all our vegetables and fruits.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>Wholesale Prices</h3>
+                        <p>Competitive wholesale and retail prices for bulk orders and individual customers.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚚</div>
+                        <h3>Fast Delivery</h3>
+                        <p>Quick delivery service across Kavaraipettai and nearby towns including Gummidipoondi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prices Section -->
+        <section id="prices">
+            <div class="container">
+                <h2>🏷️ Vegetables & Fruits Price List</h2>
+                
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="🔍 Search vegetables or fruits..." onkeyup="filterItems()">
+                </div>
+
+                <div class="price-tabs">
+                    <button class="tab-btn active" onclick="showTab('vegetables')">🥬 Vegetables</button>
+                    <button class="tab-btn" onclick="showTab('fruits')">🍎 Fruits</button>
+                </div>
+
+                <div id="vegetables" class="price-grid">
+                    <div class="price-card" data-name="carrot கேரட்">
+                        <div class="price-image">🥕</div>
+                        <h3>Carrot</h3>
+                        <p class="tamil-name">கேரட்</p>
+                        <p class="price">₹50-60 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="beans பீன்ஸ்">
+                        <div class="price-image">🫘</div>
+                        <h3>Beans</h3>
+                        <p class="tamil-name">பீன்ஸ்</p>
+                        <p class="price">₹50-80 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="onion big பெரிய வெங்காயம்">
+                        <div class="price-image">🧅</div>
+                        <h3>Onion (Big)</h3>
+                        <p class="tamil-name">பெரிய வெங்காயம்</p>
+                        <p class="price">₹7-15 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="potato உருளைக்கிழங்கு">
+                        <div class="price-image">🥔</div>
+                        <h3>Potato</h3>
+                        <p class="tamil-name">உருளைக்கிழங்கு</p>
+                        <p class="price">₹21-37 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="tomato தக்காளி">
+                        <div class="price-image">🍅</div>
+                        <h3>Tomato</h3>
+                        <p class="tamil-name">தக்காளி</p>
+                        <p class="price">₹17-28 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="cucumber வெள்ளரிக்காய்">
+                        <div class="price-image">🥒</div>
+                        <h3>Cucumber</h3>
+                        <p class="tamil-name">வெள்ளரிக்காய்</p>
+                        <p class="price">₹20-30 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="small onions சின்ன வெங்காயம்">
+                        <div class="price-image">🧅</div>
+                        <h3>Small Onions</h3>
+                        <p class="tamil-name">சின்ன வெங்காயம்</p>
+                        <p class="price">₹30-70 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="drumstick முருங்கைக்காய்">
+                        <div class="price-image">🥖</div>
+                        <h3>Drumstick</h3>
+                        <p class="tamil-name">முருங்கைக்காய்</p>
+                        <p class="price">₹40-90 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="cabbage முட்டைக்கோஸ்">
+                        <div class="price-image">🥬</div>
+                        <h3>Cabbage</h3>
+                        <p class="tamil-name">முட்டைக்கோஸ்</p>
+                        <p class="price">₹10-15 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="cauliflower காலிஃபிளவர்">
+                        <div class="price-image">🥦</div>
+                        <h3>Cauliflower</h3>
+                        <p class="tamil-name">காலிஃபிளவர்</p>
+                        <p class="price">₹20-25 <span>/piece</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="broccoli ப்ரொக்கோலி">
+                        <div class="price-image">🥦</div>
+                        <h3>Broccoli</h3>
+                        <p class="tamil-name">ப்ரொக்கோலி</p>
+                        <p class="price">₹120-180 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="plantain வாழைக்காய்">
+                        <div class="price-image">🍌</div>
+                        <h3>Plantain</h3>
+                        <p class="tamil-name">வாழைக்காய்</p>
+                        <p class="price">₹40-60 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="indian beans avarai அவரை">
+                        <div class="price-image">🫘</div>
+                        <h3>Indian Beans (Avarai)</h3>
+                        <p class="tamil-name">அவரை</p>
+                        <p class="price">₹50-80 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="bottle gourd சுரைக்காய்">
+                        <div class="price-image">🥒</div>
+                        <h3>Bottle Gourd</h3>
+                        <p class="tamil-name">சுரைக்காய்</p>
+                        <p class="price">₹25-35 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="brinjal கத்திரிக்காய்">
+                        <div class="price-image">🍆</div>
+                        <h3>Brinjal</h3>
+                        <p class="tamil-name">கத்திரிக்காய்</p>
+                        <p class="price">₹30-60 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="ginger இஞ்சி">
+                        <div class="price-image">🫚</div>
+                        <h3>Ginger</h3>
+                        <p class="tamil-name">இஞ்சி</p>
+                        <p class="price">₹70-90 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="garlic பூண்டு">
+                        <div class="price-image">🧄</div>
+                        <h3>Garlic</h3>
+                        <p class="tamil-name">பூண்டு</p>
+                        <p class="price">₹100-120 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="green chilli பச்சை மிளகாய்">
+                        <div class="price-image">🌶️</div>
+                        <h3>Green Chilli</h3>
+                        <p class="tamil-name">பச்சை மிளகாய்</p>
+                        <p class="price">₹15-20 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="radish முள்ளங்கி">
+                        <div class="price-image">🥕</div>
+                        <h3>Radish</h3>
+                        <p class="tamil-name">முள்ளங்கி</p>
+                        <p class="price">₹40-50 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="sweet potato இனிப்பு உருளைக்கிழங்கு">
+                        <div class="price-image">🍠</div>
+                        <h3>Sweet Potato</h3>
+                        <p class="tamil-name">இனிப்பு உருளைக்கிழங்கு</p>
+                        <p class="price">₹50-75 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="cassava tapioca மரவள்ளிக்கிழங்கு">
+                        <div class="price-image">🥔</div>
+                        <h3>Cassava (Tapioca)</h3>
+                        <p class="tamil-name">மரவள்ளிக்கிழங்கு</p>
+                        <p class="price">₹40-60 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="elephant foot yam சேனைக்கிழங்கு">
+                        <div class="price-image">🥔</div>
+                        <h3>Elephant Foot Yam</h3>
+                        <p class="tamil-name">சேனைக்கிழங்கு</p>
+                        <p class="price">₹40-50 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="bell pepper capsicum குடை மிளகாய்">
+                        <div class="price-image">🫑</div>
+                        <h3>Bell Pepper (Capsicum)</h3>
+                        <p class="tamil-name">குடை மிளகாய்</p>
+                        <p class="price">₹80-120 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="bajji pepper நீண்ட பஜ்ஜி மிளகாய்">
+                        <div class="price-image">🌶️</div>
+                        <h3>Bajji Pepper</h3>
+                        <p class="tamil-name">நீண்ட பஜ்ஜி மிளகாய்</p>
+                        <p class="price">₹30-50 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="pumpkin பரங்கிக்காய்">
+                        <div class="price-image">🎃</div>
+                        <h3>Pumpkin</h3>
+                        <p class="tamil-name">பரங்கிக்காய்</p>
+                        <p class="price">₹20-30 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="mushroom காளான்">
+                        <div class="price-image">🍄</div>
+                        <h3>Mushroom</h3>
+                        <p class="tamil-name">காளான்</p>
+                        <p class="price">₹80 <span>/box</span></p>
+                    </div>
+                </div>
+
+                <div id="fruits" class="price-grid" style="display: none;">
+                    <div class="price-card" data-name="apple ஆப்பிள்">
+                        <div class="price-image">🍎</div>
+                        <h3>Apple</h3>
+                        <p class="tamil-name">ஆப்பிள்</p>
+                        <p class="price">₹190-280 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="sweet lime mosambi சாத்துக்குடி">
+                        <div class="price-image">🍊</div>
+                        <h3>Sweet Lime (Mosambi)</h3>
+                        <p class="tamil-name">சாத்துக்குடி</p>
+                        <p class="price">₹80-110 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="lemon எலுமிச்சை">
+                        <div class="price-image">🍋</div>
+                        <h3>Lemon</h3>
+                        <p class="tamil-name">எலுமிச்சை</p>
+                        <p class="price">₹40-60 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="green grapes பச்சை திராட்சை">
+                        <div class="price-image">🍇</div>
+                        <h3>Green Grapes</h3>
+                        <p class="tamil-name">பச்சை திராட்சை</p>
+                        <p class="price">₹100-120 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="black grapes கருப்பு திராட்சை">
+                        <div class="price-image">🍇</div>
+                        <h3>Black Grapes</h3>
+                        <p class="tamil-name">கருப்பு திராட்சை</p>
+                        <p class="price">₹150-180 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="pomegranate மாதுளம் பழம்">
+                        <div class="price-image">🍎</div>
+                        <h3>Pomegranate</h3>
+                        <p class="tamil-name">மாதுளம் பழம்</p>
+                        <p class="price">₹180-220 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="guava கொய்யாப்பழம்">
+                        <div class="price-image">🍈</div>
+                        <h3>Guava</h3>
+                        <p class="tamil-name">கொய்யாப்பழம்</p>
+                        <p class="price">₹120-160 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="robusta banana ரோபஸ்டா வாழைப்பழம்">
+                        <div class="price-image">🍌</div>
+                        <h3>Robusta Banana</h3>
+                        <p class="tamil-name">ரோபஸ்டா வாழைப்பழம்</p>
+                        <p class="price">₹40-60 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="poovan banana பூவம் வாழைப்பழம்">
+                        <div class="price-image">🍌</div>
+                        <h3>Poovan Banana</h3>
+                        <p class="tamil-name">பூவம் வாழைப்பழம்</p>
+                        <p class="price">₹50-70 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="rasthali banana ரஸ்தாலி வாழைப்பழம்">
+                        <div class="price-image">🍌</div>
+                        <h3>Rasthali Banana</h3>
+                        <p class="tamil-name">ரஸ்தாலி வாழைப்பழம்</p>
+                        <p class="price">₹60-80 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="nendran banana நெந்தன் வாழைப்பழம்">
+                        <div class="price-image">🍌</div>
+                        <h3>Nendran Banana</h3>
+                        <p class="tamil-name">நெந்தன் வாழைப்பழம்</p>
+                        <p class="price">₹70-100 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="red banana சிவப்பு வாழைப்பழம்">
+                        <div class="price-image">🍌</div>
+                        <h3>Red Banana</h3>
+                        <p class="tamil-name">சிவப்பு வாழைப்பழம்</p>
+                        <p class="price">₹80-120 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="dwarf cavendish ட்வார்ப் கேவெண்டிஷ்">
+                        <div class="price-image">🍌</div>
+                        <h3>Dwarf Cavendish</h3>
+                        <p class="tamil-name">ட்வார்ப் கேவெண்டிஷ்</p>
+                        <p class="price">₹40-60 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="grand naine கிராண்ட் நைன்">
+                        <div class="price-image">🍌</div>
+                        <h3>Grand Naine</h3>
+                        <p class="tamil-name">கிராண்ட் நைன்</p>
+                        <p class="price">₹40-60 <span>/kg</span></p>
+                    </div>
+
+                    <div class="price-card" data-name="karpuravalli கற்பூரவள்ளி">
+                        <div class="price-image">🍌</div>
+                        <h3>Karpuravalli</h3>
+                        <p class="tamil-name">கற்பூரவள்ளி</p>
+                        <p class="price">₹80-100 <span>/kg</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <h2>🛒 Our Services</h2>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>🏪 Wholesale Supply</h3>
+                        <p>We provide bulk quantities of fresh vegetables and fruits at wholesale prices for restaurants, hotels, retail shops, and businesses.</p>
+                        <ul style="margin-top: 1rem; line-height: 2;">
+                            <li>✓ Bulk orders available</li>
+                            <li>✓ Competitive pricing</li>
+                            <li>✓ Regular supply guaranteed</li>
+                            <li>✓ Quality assurance</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🛍️ Retail Shop</h3>
+                        <p>Individual customers can purchase fresh vegetables and fruits at our retail counter with the best quality and fair prices.</p>
+                        <ul style="margin-top: 1rem; line-height: 2;">
+                            <li>✓ Fresh daily stock</li>
+                            <li>✓ Wide variety</li>
+                            <li>✓ Fair pricing</li>
+                            <li>✓ Quality produce</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🚛 Home Delivery</h3>
+                        <p>Convenient home delivery service for your fresh vegetable and fruit needs right at your doorstep.</p>
+                        <ul style="margin-top: 1rem; line-height: 2;">
+                            <li>✓ Same day delivery</li>
+                            <li>✓ Minimum order applicable</li>
+                            <li>✓ Safe packaging</li>
+                            <li>✓ On-time delivery</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="delivery-area">
+                    <h3>📍 Delivery Coverage Areas</h3>
+                    <p style="margin-bottom: 1rem;">We deliver fresh vegetables and fruits to the following locations:</p>
+                    <div class="area-list">
+                        <span class="area-tag">📌 Kavaraipettai (601206)</span>
+                        <span class="area-tag">📌 Gummidipoondi</span>
+                        <span class="area-tag">📌 Puduvoyal</span>
+                        <span class="area-tag">📌 Peruvoyal</span>
+                    </div>
+                    <p style="margin-top: 1.5rem; color: #2e7d32; font-weight: 500;">
+                        💡 For delivery inquiries in other nearby areas, please contact us!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <h2>📞 Contact Us</h2>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3 style="color: #2e7d32; margin-bottom: 2rem;">Get In Touch</h3>
+                        
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div>
+                                <strong>Address</strong>
+                                <p>Kavaraipettai, Tamil Nadu 601206</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <div>
+                                <strong>Phone</strong>
+                                <p>+91 9092869777</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <div>
+                                <strong>Email</strong>
+                                <p>greenbasketwholesaleanretail@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-icon">🕒</span>
+                            <div>
+                                <strong>Business Hours</strong>
+                                <p>Mon - Sat: 6:00 AM - 8:00 PM</p>
+                                <p>Sunday: 6:00 AM - 2:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h3 style="color: #2e7d32; margin-bottom: 2rem;">Send Message</h3>
+                        <form onsubmit="handleSubmit(event)">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" required placeholder="Your name">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" required placeholder="Your phone number">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="Your email (optional)">
+                            </div>
+                            <div class="form-group">
+                                <label>Message</label>
+                                <textarea rows="4" required placeholder="Your message or inquiry"></textarea>
+                            </div>
+                            <button type="submit">Send Message 📨</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Close mobile menu after selection
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will contact you soon.');
+            event.target.reset();
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.getElementById('vegetables').style.display = 'none';
+            document.getElementById('fruits').style.display = 'none';
+            
+            // Show selected tab
+            document.getElementById(tabName).style.display = 'grid';
+            
+            // Update button states
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Clear search
+            document.getElementById('searchInput').value = '';
+        }
+
+        function filterItems() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const activeTab = document.getElementById('vegetables').style.display !== 'none' ? 'vegetables' : 'fruits';
+            const cards = document.querySelectorAll(`#${activeTab} .price-card`);
+            
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const searchText = card.getAttribute('data-name').toLowerCase();
+                if (searchText.includes(filter)) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Show no results message if needed
+            const container = document.getElementById(activeTab);
+            let noResults = container.querySelector('.no-results');
+            
+            if (visibleCount === 0) {
+                if (!noResults) {
+                    noResults = document.createElement('div');
+                    noResults.className = 'no-results';
+                    noResults.innerHTML = '🔍 No items found matching your search';
+                    container.appendChild(noResults);
+                }
+            } else {
+                if (noResults) {
+                    noResults.remove();
+                }
+            }
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('navLinks');
+            const btn = document.querySelector('.mobile-menu-btn');
+            if (!nav.contains(event.target) && !btn.contains(event.target)) {
+                nav.classList.remove('active');
+            }
+        });
+    </script>
+
+<footer style="background-color: #2d5016; color: white; text-align: center; padding: 20px 0; margin-top: 50px;">
+  <p style="margin: 5px 0;">© 2025 GreenBasket.</p>
+  <p style="margin: 5px 0;">Built By Sahaya Navin (For Web Dev Services, contact +91 7397031106).</p>
+</footer>
+
+</body>
+</html>
